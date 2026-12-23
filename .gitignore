@@ -12,3 +12,6 @@ dist_mysql/
 node_modules/
 
 *.vcxproj.user
+
+svc/config/SQL_Server/settings.json
+svc/config/MySQL/settings.json

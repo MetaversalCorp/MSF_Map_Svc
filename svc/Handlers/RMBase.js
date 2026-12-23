@@ -26,7 +26,7 @@ const { RunQuery2, RunQuery2Ex  } = require ('../utils.js');
 const g_awClass_Data = 
 {
     70:  {                 // SBM_CLASS_RMROOT
-            sParam: '',                    
+            sParam: 'twRMRootIx',
             sProc:  'get_RMRoot_Update'
          },
     71:  {                 // SBM_CLASS_RMCObject

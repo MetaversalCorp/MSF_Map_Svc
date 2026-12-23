@@ -82,9 +82,9 @@ function RunQuery2Ex (Session, pData, fnRSP, fn, bRecover, pSQLData)
                   // TODO: Only Join the socket and send recover IF we are not subscribed
                   if (bRecover && result.output.nResult == 0)
                   {
-                     pObjectHead = JSON.parse (result.recordsets[0][0].Object).pObjectHead;
+                     let pObjectHead = JSON.parse (result.recordsets[0][0].Object).ObjectHead;
 
-                     let sChannelName = pObjectHead.wClass_Object + '-' + pObjectHead.twObjectIx;
+                     let sChannelName = pObjectHead.Self.wClass + '-' + pObjectHead.Self.twObjectIx;
 
                      Session.socket.join (sChannelName);
                      Session.socket.emit ('recover',
@@ -140,7 +140,7 @@ function EventQueue (pServer)
             {
                pObject = JSON.parse (aRow[i].Object);
 
-               let sChannelName = 'GLOBALREFRESH'; //pObject.pControl.wClass_Object + '-' + pObject.pControl.twObjectIx;
+               let sChannelName = 'GLOBALREFRESH'; //pObject.pControl.Self.wClass + '-' + pObject.pControl.Self.twObjectIx;
 
                g_pServer.io.in (sChannelName).emit ('refresh', pObject);
             }

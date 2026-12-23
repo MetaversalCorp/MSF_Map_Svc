@@ -83,11 +83,11 @@ class HndlrRMCObject extends MVHANDLER
                }
             },
 
-            'RMCObject:orbit_spin': {
+            'RMCObject:orbit': {
                SqlData: {
-                  sProc: 'set_RMCObject_Orbit_Spin',
+                  sProc: 'set_RMCObject_Orbit',
                   aData: [ 'twRMCObjectIx',
-                           'Orbit_Spin_tmPeriod', 'Orbit_Spin_tmOrigin', 'Orbit_Spin_dA', 'Orbit_Spin_dB'
+                           'Orbit_dttxPeriod', 'Orbit_dttxOrigin', 'Orbit_dA', 'Orbit_dB', 'Orbit_Precession_dX', 'Orbit_Precession_dY', 'Orbit_Precession_dZ', 'Orbit_Axis_dX', 'Orbit_Axis_dY'
                   ],
                   Param: 1
                }
@@ -140,7 +140,7 @@ class HndlrRMCObject extends MVHANDLER
                            'Owner_twRPersonaIx', 
                            'Resource_qwResource', 'Resource_sName', 'Resource_sReference', 
                            'Transform_Position_dX', 'Transform_Position_dY', 'Transform_Position_dZ', 'Transform_Rotation_dX', 'Transform_Rotation_dY', 'Transform_Rotation_dZ', 'Transform_Rotation_dW', 'Transform_Scale_dX', 'Transform_Scale_dY', 'Transform_Scale_dZ',      
-                           'Orbit_Spin_tmPeriod', 'Orbit_Spin_tmOrigin', 'Orbit_Spin_dA', 'Orbit_Spin_dB', 
+                           'Orbit_Spin_dttxPeriod', 'Orbit_Spin_dttxOrigin', 'Orbit_Spin_dA', 'Orbit_Spin_dB', 
                            'Bound_dX', 'Bound_dY', 'Bound_dZ', 
                            'Properties_fMass', 'Properties_fGravity', 'Properties_fColor', 'Properties_fBrightness',  'Properties_fReflectivity' 
                   ],
@@ -175,11 +175,61 @@ class HndlrRMCObject extends MVHANDLER
                }
             },
 
-            'RMCObject:transform': {
+            'RMCObject:position': {
                SqlData: {
-                  sProc: 'set_RMCObject_Transform',
+                  sProc: 'set_RMCObject_Position',
                   aData: [ 'twRMCObjectIx',
-                           'Transform_Position_dX', 'Transform_Position_dY', 'Transform_Position_dZ', 'Transform_Rotation_dX', 'Transform_Rotation_dY', 'Transform_Rotation_dZ', 'Transform_Rotation_dW', 'Transform_Scale_dX', 'Transform_Scale_dY', 'Transform_Scale_dZ'
+                           'Transform_Position_dX', 'Transform_Position_dY', 'Transform_Position_dZ'
+                  ],
+                  Param: 1
+               }
+            },
+
+            'RMCObject:precession': {
+               SqlData: {
+                  sProc: 'set_RMCObject_Precession',
+                  aData: [ 'twRMCObjectIx',
+                           'Precession_dX', 'Precession_dY', 'Precession_dZ'
+                  ],
+                  Param: 1
+               }
+            },
+
+            'RMCObject:ring': {
+               SqlData: {
+                  sProc: 'set_RMCObject_Ring',
+                  aData: [ 'twRMCObjectIx',
+                           'Ring_dInner', 'Ring_dOuter'
+                  ],
+                  Param: 1
+               }
+            },
+
+            'RMCObject:rotation': {
+               SqlData: {
+                  sProc: 'set_RMCObject_Rotation',
+                  aData: [ 'twRMCObjectIx',
+                           'Transform_Rotation_dX', 'Transform_Rotation_dY', 'Transform_Rotation_dZ', 'Transform_Rotation_dW'
+                  ],
+                  Param: 1
+               }
+            },
+
+            'RMCObject:scale': {
+               SqlData: {
+                  sProc: 'set_RMCObject_Scale',
+                  aData: [ 'twRMCObjectIx',
+                           'Transform_Scale_dX', 'Transform_Scale_dY', 'Transform_Scale_dZ'
+                  ],
+                  Param: 1
+               }
+            },
+
+            'RMCObject:spin': {
+               SqlData: {
+                  sProc: 'set_RMCObject_Spin',
+                  aData: [ 'twRMCObjectIx',
+                           'Spin_dttxPeriod', 'Spin_dttxOrigin', 'Transform_Position_dX', 'Transform_Position_dY', 'Transform_Position_dZ'
                   ],
                   Param: 1
                }
